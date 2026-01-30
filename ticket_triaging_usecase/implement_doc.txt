@@ -1,0 +1,191 @@
+Phase 1 — Foundation (Day 1)
+1️⃣ Get API Access (Non-negotiable)
+
+From ManageEngine:
+
+API base URL
+
+Authentication method:
+
+API Key / OAuth token
+
+Test endpoint access
+
+📌 Without this, nothing moves.
+
+2️⃣ Local Development Setup
+
+On your laptop / dev VM:
+
+Install Python (3.9+)
+
+Create virtual environment
+
+Install libraries:
+
+requests
+
+python-dotenv
+
+logging
+
+Goal: Just connect to ManageEngine API
+
+3️⃣ First Script — “Can I read tickets?”
+
+Write a Python script that:
+
+Calls Get Tickets API
+
+Fetches:
+
+Ticket ID
+
+Status
+
+Assignment group
+
+No logic. No assignment.
+
+✅ Output printed on console.
+
+This proves:
+
+Network
+
+Auth
+
+API contract
+
+Phase 2 — Assignment POC (Day 2)
+4️⃣ Filter Logic
+
+Enhance script:
+
+Filter tickets where:
+
+Status = New/Open
+
+Assignment = NULL
+
+Still read-only.
+
+5️⃣ Hard-coded Assignment
+
+Now add ONE write operation:
+
+Pick one assignment group
+
+Call Update Ticket API
+
+Assign ticket
+
+📌 No rules yet.
+
+This is your first end-to-end automation success.
+
+Phase 3 — Structure the Code (Day 3)
+6️⃣ Code Separation (Minimal, Clean)
+
+Create files:
+
+config.py → API URLs, tokens
+
+ticket_reader.py → fetch tickets
+
+ticket_assigner.py → assign tickets
+
+rules.py → mapping logic
+
+main.py → orchestration
+
+Still simple, but clean.
+
+7️⃣ Rule-Based Assignment
+
+In rules.py:
+
+Dictionary mapping:
+
+Category → Assignment Group
+
+Apply during processing
+
+No AI. No ML.
+
+Phase 4 — Shift Roster (Day 4)
+8️⃣ Roster Source (Simple)
+
+Choose one:
+
+JSON file
+
+CSV
+
+DB table (later)
+
+Script:
+
+Reads roster
+
+Checks current time
+
+Picks available engineer
+
+9️⃣ Final Assignment Logic
+
+Decision order:
+
+Rule match
+
+Shift availability
+
+Fallback group
+
+Phase 5 — Production Readiness (Day 5)
+🔟 Logging
+
+File-based logs
+
+Ticket ID + assignment details
+
+1️⃣1️⃣ Error Handling
+
+API failure
+
+Retry logic
+
+Skip & continue
+
+1️⃣2️⃣ Scheduler Setup
+
+Deploy code to server
+
+Setup Cron:
+
+*/1 * * * * python main.py
+Phase 6 — Testing & Demo
+1️⃣3️⃣ Test Cases
+
+New ticket
+
+Missing category
+
+Outside shift hours
+
+API failure
+
+1️⃣4️⃣ Client Demo
+
+Raise ticket
+
+Wait 1 min
+
+Show auto-assignment
+
+That’s it.
+
+Visual: Development Lifecycle
+How you summarize this to management (important)
+
+“We are developing this in phases — first API connectivity, then basic assignment, followed by rule-based logic and shift handling, finally production deployment with scheduling and logging.”
